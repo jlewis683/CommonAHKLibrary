@@ -1,7 +1,7 @@
 #requires AutoHotkey v2.0
 
-#include ./UIA-v2-main/UIA.ahk
-#include ./UIA-v2-main/UIA_Browser.ahk
+#include ../UIA-v2-main/UIA.ahk
+#include ../UIA-v2-main/UIA_Browser.ahk
 
 CoordMode "Mouse", "Screen"
 CoordMode "Pixel", "Screen"
@@ -544,50 +544,8 @@ P	GetPreviousSiblingElement()
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; MISC ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-ClickBottomButton(xpos, color, yinc := 15, screenHeight := 1080)
-{
-; detect a button by moving up from the bottom of the screen. 
-;xpos is x position of button, 
-;color is color to look for 
-;yinc is increment of height to check, 
-;screenHeight is height of screen.
 
-	ypos := screenHeight
-	while(PixelGetColor(xpos, ypos) != color)
-	{
-		ypos -= yinc
-	}
-	ypos -= yinc
-	Click xpos, ypos
-}
-InitializeConfigFile(configFile)
-{
-	daysToPost := InputBox("Number of days to post on", "total days", , "30")
-	if daysToPost.Result = "Cancel"
-		Reload
-	postsPerDay := InputBox("number of posts per day", "posts per day", , "4")
-	if postsPerDay.Result = "Cancel"
-		Reload
-	daysIn := InputBox("day number for the current session (default 1)", "day number", , "1")
-	if daysIn.Result = "Cancel"
-		Reload
-	postsIn := InputBox("post number for the current day (default 1)", "post number", , "1")
-	if postsIn.Result = "Cancel"
-		Reload
-	try
-		FileDelete configFile
-	try
-	{
-		FileAppend(
-			daysIn.Value . " " . 
-			daysToPost.Value . " " . 
-			postsIn.Value . " " . 
-			postsPerDay.Value,
-			configFile)
-	}
-	catch
-		MsgBox("Could not write to file")
-}
+
 GetSelectedFiles(var_hwnd := WinActive("A"))
 {
 ; Return an array of path\filename of any selected files.
